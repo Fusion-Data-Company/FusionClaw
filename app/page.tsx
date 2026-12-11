@@ -2,6 +2,7 @@ import Link from "next/link";
 import { KenBurns, Grain, Reveal, Marquee, Counter, StatusChip, PLATES } from "@/elite/motion";
 import SetupTabs, { type SetupTab } from "@/components/marketing/SetupTabs";
 import Code from "@/components/marketing/Code";
+import { CopyLine } from "@/components/marketing/CopyLine";
 
 /* ═══════════════════════════════════════════════════════════════════════════
  * The pitch, cut to what is true.
@@ -29,6 +30,18 @@ export const metadata = {
 
 const REPO = "https://github.com/Fusion-Data-Company/FusionClaw";
 const DEMO = process.env.NEXT_PUBLIC_DEMO_URL || "https://fusionclaw-demo.vercel.app";
+const SITE = "https://fusionclaw.app";
+const INSTALL_CMD = `curl -fsSL ${SITE}/install.sh | bash`;
+const AGENT_PROMPT = `Read ${SITE}/agent.md and set up FusionClaw on this machine by following it exactly.`;
+
+const INSTALLS = [
+  { t: "A business brain", p: "~/.fusionclaw/brain/", b: "BUSINESS.md, PLAYBOOK.md and MEMORY.md. Your agent reads them before every business task and follows your house rules over its own defaults." },
+  { t: "Five skills", p: "~/.claude/skills · ~/.agents/skills", b: "fusionclaw, onboard, daily-brief, pipeline and cash. Works in Claude Code, Codex, Cursor and anything that reads SKILL.md." },
+  { t: "Agent instructions", p: "CLAUDE.md · AGENTS.md · GEMINI.md", b: "One marked FusionClaw block, added only to agents you have installed. Your own text is never touched." },
+  { t: "The MCP server", p: "~/.fusionclaw/app", b: "276 tools over your Postgres, built from this repo and registered in Claude Code, Cursor and Codex. Needs Node 20+." },
+  { t: "A scoped agent key", p: "~/.fusionclaw/env (chmod 600)", b: "Read and write, no delete. Destructive calls still need a preview and a one-time token. Nothing secret is ever printed." },
+  { t: "A fusionclaw command", p: "~/.fusionclaw/bin", b: "status, doctor, connect (your database), db-init, dashboard, update and uninstall. One PATH line in your shell rc." },
+];
 
 /* ── the artefacts: captured, not composed ──────────────────────────────── */
 
@@ -259,7 +272,7 @@ export default function Page() {
           >
             <a href="#how" className="hidden sm:inline">How it works</a>
             <a href="#safety" className="hidden sm:inline">Safety</a>
-            <a href="#setup" className="hidden sm:inline">Install</a>
+            <a href="#install" className="hidden sm:inline">Install</a>
             <a href="#price" className="hidden sm:inline">Price</a>
             <a className="btn btn-ghost" href={REPO} rel="noopener">
               GitHub
@@ -304,22 +317,23 @@ export default function Page() {
               className="hero-rise"
               style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", marginBottom: 26 }}
             >
-              <a className="btn btn-primary" href="#setup">
-                Connect an agent
+              <a className="btn btn-primary" href="#install">
+                Install in one line
               </a>
               <a className="btn btn-trim" href={DEMO} rel="noopener">
                 Open the live demo
               </a>
             </div>
 
-            <div className="fc-install hero-rise">
-              <span>$</span>
-              <span>git clone … && npm run mcp:build && node mcp-server/dist/index.js</span>
+            <div className="hero-rise" id="install-line" style={{ maxWidth: 720 }}>
+              <CopyLine label="Paste in your terminal. No sudo, safe to run twice." text={INSTALL_CMD} />
+              <CopyLine label="Or give this one line to your agent (Claude Code, Codex, Cursor):" text={AGENT_PROMPT} prompt=">" />
             </div>
-            <p className="elite-t6 hero-rise" style={{ color: "var(--elite-ink-3)", marginTop: 10 }}>
-              Packaged for npm as <b style={{ color: "var(--elite-trim)", fontWeight: 400 }}>fusionclaw-mcp</b> — not published
-              yet, so today it installs from the repo. When it lands, that line becomes{" "}
-              <b style={{ color: "var(--elite-trim)", fontWeight: 400 }}>npx -y fusionclaw-mcp</b>.
+            <p className="elite-t6 hero-rise" style={{ color: "var(--elite-ink-3)", marginTop: 4 }}>
+              It builds out your agent&apos;s dots: a business brain, five skills, the MCP server, a scoped key.{" "}
+              <a href="#install" style={{ color: "var(--elite-trim)" }}>What it installs and how to undo it</a>
+              {" · "}
+              <a href="/install.sh" style={{ color: "var(--elite-trim)" }}>Read the script</a>
             </p>
           </div>
         </div>
@@ -372,6 +386,46 @@ export default function Page() {
       </div>
 
       {/* ── the problem ─────────────────────────────────────────────────── */}
+      {/* ── one-line install ────────────────────────────────────────────── */}
+      <section id="install" className="fc-wrap" style={{ paddingTop: 92 }}>
+        <Reveal>
+          <p className="eyebrow-pill" style={{ marginBottom: 22 }}>One line</p>
+          <h2 className="fc-h2" style={{ maxWidth: 720, marginBottom: 16 }}>
+            Copy one line. Your agent is set up for your business in about a minute.
+          </h2>
+          <p className="fc-lede fc-narrow" style={{ marginBottom: 28 }}>
+            Run it yourself or hand the prompt to your agent. Everything lands under your own home
+            folder, every file it changes is backed up first, and running it again changes nothing.
+          </p>
+          <div style={{ maxWidth: 760, marginBottom: 36 }}>
+            <CopyLine label="Terminal" text={INSTALL_CMD} />
+            <CopyLine label="Agent prompt" text={AGENT_PROMPT} prompt=">" />
+          </div>
+        </Reveal>
+        <div className="fc-grid-3">
+          {INSTALLS.map((c, i) => (
+            <Reveal key={c.t} delay={i * 60}>
+              <article className="card fc-panel hover-lift corner-ticks" style={{ height: "100%" }}>
+                <h3 className="fc-h3">{c.t}</h3>
+                <p className="elite-t6" style={{ color: "var(--elite-trim)", fontFamily: "var(--elite-font-mono)", marginBottom: 8 }}>{c.p}</p>
+                <p className="elite-t4" style={{ color: "var(--elite-ink-2)" }}>{c.b}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <div className="card fc-panel" style={{ marginTop: 24 }}>
+            <h3 className="fc-h3">Undo it</h3>
+            <p className="elite-t4" style={{ color: "var(--elite-ink-2)", marginBottom: 14 }}>
+              Removes the skills, the marked blocks, the MCP entries and the command. Keeps your brain,
+              your env file and every backup in ~/.fusionclaw so nothing you wrote is lost.
+            </p>
+            <CopyLine label="Uninstall" text="~/.fusionclaw/bin/fusionclaw uninstall" />
+            <CopyLine label="If the command is gone" text={`curl -fsSL ${SITE}/install.sh | bash -s -- --uninstall`} />
+          </div>
+        </Reveal>
+      </section>
+
       <section className="fc-wrap" style={{ paddingTop: 92, paddingBottom: 20 }}>
         <Reveal>
           <p className="eyebrow-pill" style={{ marginBottom: 22 }}>The gap</p>

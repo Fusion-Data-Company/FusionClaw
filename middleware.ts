@@ -5,6 +5,7 @@ import { jwtVerify } from 'jose'
 
 const PUBLIC_PATHS = [
   /^\/$/,
+  /^\/(install\.sh|install\.md|agent\.md)$/, // one-line installer, public by design
   /^\/login(\/.*)?$/,
   /^\/api\/auth\/login$/,
   /^\/api\/auth\/logout$/,
