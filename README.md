@@ -51,7 +51,17 @@ Most CRMs added a chat sidebar. FusionClaw is built around a self-improving agen
 - **MCP Server** — 100+ tools exposing the entire platform to MCP-compatible agents with a single API key
 - **Webhooks · Workflows · Activity Stream** — Inbound webhooks fire skills; outbound webhooks fire on lead/task/skill events; live activity stream shows every run + cost + latency
 
-## Quick Start
+## One-line install (for you or your agent)
+
+```bash
+curl -fsSL https://fusionclaw.app/install.sh | bash
+```
+
+Or paste this to Claude Code, Codex or Cursor: *Read https://fusionclaw.app/agent.md and set up FusionClaw on this machine by following it exactly.*
+
+It builds out your agent's dots under your HOME, no sudo: a business brain in `~/.fusionclaw/brain`, five `fusionclaw-*` skills in `~/.claude/skills` and `~/.agents/skills`, a marked block in `CLAUDE.md` / `AGENTS.md`, the MCP server built and registered in Claude Code, Cursor and Codex, a scoped agent key in `~/.fusionclaw/env` (chmod 600) and a `fusionclaw` command. Idempotent, backs up anything it changes to `~/.fusionclaw/backups/`. Undo: `~/.fusionclaw/bin/fusionclaw uninstall`. Source: [`installer/install.sh`](installer/install.sh).
+
+## Quick Start (run the full app from source)
 
 ```bash
 git clone https://github.com/Fusion-Data-Company/FusionClaw.git
