@@ -169,6 +169,7 @@ docs/                Setup guide, architecture, MCP reference
 |---------|-------------|
 | `npm run dev` | Start dev server (Turbopack) |
 | `npm run build` | Production build |
+| `npm run deploy:preview` | Upload a local preview to the linked Vercel project. Build the branch first with `vercel build --target=preview`. |
 | `npm run onboard` | Interactive setup wizard |
 | `npm run mcp` | Start MCP server |
 | `npm run mcp:build` | Build MCP server |

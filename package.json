@@ -25,6 +25,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "deploy:preview": "vercel deploy --prebuilt --target=preview --archive=tgz",
     "start": "next start",
     "lint": "NODE_OPTIONS=--max-old-space-size=4096 eslint app components lib",
     "onboard": "npx tsx scripts/onboard.ts",
