@@ -902,6 +902,9 @@ export default function Page() {
               <span className="elite-t6" style={{ color: "var(--elite-warn)", display: "block", marginTop: 18 }}>
                 Not self-serve yet — provisioning is still a person.
               </span>
+              <a className="btn btn-primary" href="https://buy.stripe.com/dRm3cv3qXbu43fV1SKaAw10" rel="noopener" style={{ marginTop: 18 }}>
+                Start hosted, $24/mo
+              </a>
             </article>
           </Reveal>
           <Reveal delay={140}>
@@ -914,7 +917,10 @@ export default function Page() {
                 configured, and one real workflow running before we leave. This is the part that
                 takes a person, so it is the part with a price on it.
               </p>
-              <a className="btn btn-primary" href="mailto:rob@fusiondataco.com?subject=FusionClaw%20setup" style={{ marginTop: 18 }}>
+              <a className="btn btn-primary" href="https://buy.stripe.com/5kQ5kD3qXeGg6s7gNEaAw11" rel="noopener" style={{ marginTop: 18 }}>
+                Buy setup, $490 + $24/mo
+              </a>
+              <a className="btn btn-ghost" href="mailto:rob@fusiondataco.com?subject=FusionClaw%20setup" style={{ marginTop: 10 }}>
                 Email Rob
               </a>
             </article>
